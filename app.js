@@ -26,20 +26,26 @@ function clickSfx(){tone(740,.045,.018,"square");tone(520,.055,.012,"sine",.035)
 function pageSfx(){tone(180,.12,.035,"triangle");tone(95,.16,.025,"sine",.045);tone(620,.06,.012,"square",.13);}
 function speak(text){
  if(!soundEnabled||!("speechSynthesis" in window))return;
- window.speechSynthesis.cancel();
+ const synth=window.speechSynthesis;
+ synth.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
- const voices=window.speechSynthesis.getVoices();
- const preferred=voices.find(v=>/^en-GB/i.test(v.lang)&&/male|daniel|oliver|george|ryan|arthur/i.test(v.name))
-  ||voices.find(v=>/^en-GB/i.test(v.lang))
+ const voices=synth.getVoices();
+ const british=voices.filter(v=>/^en-GB/i.test(v.lang));
+ // Prefer Microsoft's/other browser-provided natural or neural voices when available.
+ const preferred=british.find(v=>/natural|neural|online/i.test(v.name))
+  ||british.find(v=>/ryan|daniel|george|arthur|oliver/i.test(v.name))
+  ||british[0]
+  ||voices.find(v=>/^en-US/i.test(v.lang)&&/natural|neural|online/i.test(v.name))
   ||voices.find(v=>/^en/i.test(v.lang));
  if(preferred)utterance.voice=preferred;
  utterance.lang=preferred?.lang||"en-GB";
- utterance.rate=.88;
- utterance.pitch=.88;
+ utterance.rate=.94;
+ utterance.pitch=.98;
  utterance.volume=.9;
  utterance.onstart=()=>document.body.classList.add("assistant-speaking");
  utterance.onend=()=>document.body.classList.remove("assistant-speaking");
- window.speechSynthesis.speak(utterance);
+ utterance.onerror=()=>document.body.classList.remove("assistant-speaking");
+ synth.speak(utterance);
 }
 function openPage(id){
  if(!labels[id])return;
