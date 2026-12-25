@@ -5,3 +5,39 @@
 @media(max-width:400px){.sys-readout span:last-child{display:none}.option-desc{font-size:6px}.screen-brand small{max-width:195px;white-space:nowrap;overflow:hidden}.menu-option{grid-template-columns:20px 86px minmax(0,1fr) 12px}.option-name{font-size:21px}.menu-bottom{font-size:6px}}
 
 .voice-controls{display:flex;gap:5px;margin-top:9px}.voice-controls button{background:#18241a;border:1px solid #435744;color:#aebda4;padding:5px 6px;font:7px var(--mono);letter-spacing:.3px;cursor:pointer}.voice-controls button:hover,.voice-controls button:focus-visible{background:#2a3b2b;border-color:#9aab8c;outline:none}.voice-controls button[aria-pressed="false"]{color:#798675;border-color:#344536}.voice-controls button:disabled{opacity:.45;cursor:default}@media(max-width:760px){.voice-controls{grid-column:1/-1;grid-row:4}.voice-controls button{font-size:7px}}
+
+/* Data Diver side access and head-look camera movement */
+.monitor{transform-origin:50% 50%;transition:transform .48s cubic-bezier(.2,.7,.2,1),filter .48s}
+body.looking-right .monitor{transform:perspective(1250px) rotateY(-5deg) translateX(-12px) scale(.99);filter:brightness(.88)}
+.diver-arrow{position:absolute;z-index:8;right:-29px;top:48%;width:42px;height:82px;border:1px solid #69765e;border-left:0;background:linear-gradient(90deg,#283329,#111a13);color:#c1d0b5;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:4px 5px 12px #0009;transition:transform .3s,background .3s}
+.diver-arrow span{font:34px var(--pixel);line-height:26px}.diver-arrow small{font:7px var(--mono);letter-spacing:.4px;text-align:center;color:#9bab8f}.diver-arrow:hover,.diver-arrow:focus-visible{background:#354536;outline:1px solid #b2c19f;transform:translateX(4px)}
+.diver-peek{position:absolute;z-index:7;right:-190px;top:44%;width:183px;min-height:104px;padding:12px 10px;background:linear-gradient(145deg,#30382d,#111811);border:1px solid #738168;box-shadow:8px 8px 20px #000b;display:flex;flex-direction:column;gap:7px;opacity:0;pointer-events:none;transform:translateX(-14px);transition:opacity .25s,transform .3s}
+body.looking-right .diver-peek{opacity:1;transform:translateX(0)}
+.peek-label,.peek-hint{font-size:7px;letter-spacing:.7px;color:#87977e}.diver-peek strong{font:23px var(--pixel);color:#d0dcc5}.diver-peek small{font:7px var(--mono);color:#b39a6a}
+.diver-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #394b3c;background:#111a14;font-size:8px;color:#91a18b;letter-spacing:.4px;margin-bottom:10px}
+.diver-device{border:1px solid #52634d;background:linear-gradient(145deg,#1b281d,#101711);padding:12px;box-shadow:inset 0 0 22px #0008}
+.diver-device-top{display:flex;justify-content:space-between;border-bottom:1px solid #405442;padding-bottom:8px;font-size:8px;letter-spacing:.7px;color:#9baa90}
+.device-led{width:7px;height:7px;border-radius:50%;background:#a7ba88;box-shadow:0 0 8px #b4ce91}
+.diver-device-body{display:grid;grid-template-columns:135px minmax(0,1fr);gap:17px;padding:16px 5px 13px;min-height:205px}
+.diver-device-icon{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;border-right:1px solid #354a38;padding-right:12px}
+.diver-ring{width:90px;height:90px;border:2px solid #8d9d7c;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 7px #29372a,0 0 22px #a4b58b25,inset 0 0 18px #a4b58b20;position:relative}
+.diver-ring:before,.diver-ring:after{content:'';position:absolute;background:#8d9d7c}.diver-ring:before{width:112px;height:1px}.diver-ring:after{height:112px;width:1px}.diver-ring span{font:32px var(--pixel);color:#d0dcc5;z-index:1;background:#172219;padding:5px}
+.diver-device-icon small{font-size:7px;letter-spacing:1px;color:#82947d}
+.diver-device-info{min-width:0}.diver-device-info>strong{font:25px var(--pixel);color:#d0dcc5;letter-spacing:.7px}.diver-device-info>p{font:14px/1.55 var(--pixel);color:#9aaa91;margin:5px 0 9px}
+.puzzle-hint{font-size:8px;line-height:1.6;color:#c1a879;letter-spacing:.4px;margin:8px 0}
+.puzzle-feedback{font-size:8px;color:#9bad8e;letter-spacing:.5px;margin-top:10px;min-height:13px}
+.puzzle-controls{display:flex;flex-wrap:wrap;gap:7px}
+.puzzle-choice{min-width:70px;padding:9px 12px;background:#1b2a1e;border:1px solid #64775e;color:#c0cfb5;font:12px var(--pixel);cursor:pointer}
+.puzzle-choice:hover,.puzzle-choice:focus-visible{background:#304331;border-color:#b0c19f;outline:none}
+.puzzle-input{width:min(230px,100%);padding:9px;background:#0b110c;border:1px solid #64775e;color:#d0dcc5;font:14px var(--mono);text-transform:uppercase;outline:none}
+.puzzle-input:focus{border-color:#b0c19f;box-shadow:0 0 8px #9eb39433}
+.diver-progress{border-top:1px solid #405442;padding-top:10px}
+.diver-progress-label{display:flex;justify-content:space-between;font-size:8px;color:#879783;letter-spacing:.6px;margin-bottom:7px}
+.diver-progress-track{height:8px;border:1px solid #455b46;background:#0a100b;overflow:hidden}
+.diver-progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#627b5c,#b5c69e);box-shadow:0 0 8px #a7ba88;transition:width .3s}
+.diver-note{font-size:7px;color:#887b5d;letter-spacing:.6px;margin-top:10px}
+.extract-progress{height:5px;background:#0b100c;border:1px solid #465744;margin-top:9px;overflow:hidden}.extract-progress i{display:block;height:100%;background:#a7ba88;width:0}
+.promotion-paper{margin-top:10px}
+.log-entry.locked{border-left-color:#a58b5d;background:#2b291d}
+[hidden]{display:none!important}
+@media(max-width:760px){.diver-arrow{right:-19px;width:30px;height:67px}.diver-arrow span{font-size:28px}.diver-arrow small{font-size:6px}.diver-peek{right:-146px;width:140px;top:40%;padding:8px}.diver-peek strong{font-size:18px}.diver-device-body{grid-template-columns:1fr}.diver-device-icon{display:none}.diver-status{font-size:7px}.diver-device-info>strong{font-size:22px}}
