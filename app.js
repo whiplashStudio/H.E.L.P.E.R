@@ -1,6 +1,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const titles={home:"TERMINAL HOME",archive:"ARCHIVE LOGS",index:"LORE INDEX",about:"ABOUT THIS PROJECT"};
-function openPage(id){if(!titles[id])return;$$(".page").forEach(p=>p.classList.toggle("active",p.id===id));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("#crumb").textContent=titles[id];$("#speech").textContent=({home:"Welcome. How may I help you today?",archive:"The archive is ready. Only the welcome notice is currently available.",index:"The subject index has not been populated yet.",about:"This terminal contains information about the fan archive."})[id];window.scrollTo({top:0,behavior:"smooth"});}
+const labels={home:"MAIN MENU // WELCOME",maps:"MAPS // FACILITY DIRECTORY",logs:"LOGS // ARCHIVE RECORDS",moon:"MOON.EXE // AUXILIARY PROGRAM"};
+const messages={home:"GOOD DAY. I AM MR. HELPFUL. HOW MAY I ASSIST YOU TODAY?",maps:"THE MAP DIRECTORY IS CURRENTLY EMPTY. PLEASE CHECK BACK LATER.",logs:"WELCOME TO THE ARCHIVE. THERE IS ONE MESSAGE AVAILABLE. MORE RECORDS MAY BE ADDED AS THEY ARE VERIFIED.",moon:"MOON.EXE IS AN AUXILIARY PROGRAM. ITS ARCHIVE INTERFACE IS NOT YET AVAILABLE."};
+function openPage(id){if(!labels[id])return;$$(".view").forEach(v=>v.classList.toggle("active",v.id===id));$("#path").textContent=labels[id];$("#speech").textContent=messages[id];}
 $$("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
-function updateClock(){const d=new Date();$("#clock").textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":")}
-updateClock();setInterval(updateClock,1000);
+function tick(){const d=new Date();$("#clock").textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,"0")).join(":")}
+tick();setInterval(tick,1000);
+$("#moon-start").addEventListener("click",()=>{$("#moon-output").textContent="MOON.EXE // INITIALISATION REQUEST RECEIVED\n\nPROGRAM DATA NOT FOUND.\nTHIS FEATURE WILL BE AVAILABLE IN A FUTURE ARCHIVE UPDATE.";$("#moon-start").textContent="PROGRAM UNAVAILABLE";$("#moon-start").disabled=true;});
