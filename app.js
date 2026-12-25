@@ -73,3 +73,147 @@ $("#sound-toggle").addEventListener("click",()=>{
 });
 $("#repeat-voice").addEventListener("click",()=>{clickSfx();speak(messages[$(".view.active")?.id||"home"]);});
 $$("button").forEach(b=>{if(!["sound-toggle","repeat-voice","moon-start"].includes(b.id)&&!b.hasAttribute("data-page"))b.addEventListener("click",()=>{if(soundEnabled)clickSfx();});});
+
+
+const diverMessages={
+ home:messages.home,
+ maps:messages.maps,
+ logs:messages.logs,
+ moon:messages.moon,
+ diver:"Ah. A Data Diver. Interesting. It appears to need a little attention before it can be used."
+};
+messages.diver=diverMessages.diver;
+labels.diver="DATA DIVER // DEVICE RECOVERY";
+const diverArrow=$("#diver-arrow");
+const monitor=$(".monitor");
+let lookActive=false;
+function setLook(active){if(lookActive===active)return;lookActive=active;document.body.classList.toggle("looking-right",active);}
+if(diverArrow){
+ document.addEventListener("pointermove",e=>{
+  const r=diverArrow.getBoundingClientRect();
+  const near=e.clientX>=r.left-85&&e.clientX<=r.right+85&&e.clientY>=r.top-70&&e.clientY<=r.bottom+70;
+  setLook(near);
+ });
+ diverArrow.addEventListener("pointerenter",()=>setLook(true));
+ diverArrow.addEventListener("pointerleave",()=>setLook(false));
+ diverArrow.addEventListener("click",()=>{setLook(false);openPage("diver");});
+}
+const diverStoreKey="helper-data-diver-v1";
+let diverState={started:false,stage:0,extractUntil:0,complete:false};
+try{const saved=JSON.parse(localStorage.getItem(diverStoreKey)||"null");if(saved&&typeof saved==="object")diverState={...diverState,...saved};}catch(e){}
+const tasks=[
+ {title:"01 // FREQUENCY CALIBRATION",copy:"The Data Diver is receiving a weak carrier signal. Select the stable frequency shown by the diagnostic trace.",hint:"TRACE READOUT: 360 HZ ± 5. Which channel is stable?",type:"choices",choices:["340 HZ","360 HZ","380 HZ"],answer:"360 HZ"},
+ {title:"02 // MEMORY PACKET",copy:"A short access packet flashed across the device. Enter the digits in the correct order to reconstruct the packet.",hint:"PACKET: 4  •  1  •  7  •  2",type:"input",placeholder:"ENTER 4 DIGITS",answer:"4172"},
+ {title:"03 // CHECKSUM REPAIR",copy:"One archive block failed its checksum. Recalculate the missing total before the device can continue.",hint:"CHECKSUM: 12 + 9 + 5 = ?",type:"input",placeholder:"ENTER CHECKSUM",answer:"26"},
+ {title:"04 // ROUTE THE SIGNAL",copy:"The recovery signal has reached the routing board. Follow the instruction and enter the correct output channel.",hint:"INPUT: WEST  /  ROTATION: 90° CLOCKWISE  /  OUTPUT: ?",type:"input",placeholder:"ENTER DIRECTION",answer:"NORTH"}
+];
+function saveDiver(){try{localStorage.setItem(diverStoreKey,JSON.stringify(diverState));}catch(e){}}
+function updateRank(){
+ const rank=diverState.complete?"JUNIOR TECHNICIAN":"VISITOR";
+ const a=$("#access-level"),b=$("#diver-rank");
+ if(a)a.textContent=rank;if(b)b.textContent="CURRENT RANK: "+rank;
+ const log=$("#promotion-log"),paper=$("#promotion-paper"),count=$("#log-count");
+ if(log)log.hidden=!diverState.complete;if(paper&&!diverState.complete)paper.hidden=true;
+ if(count)count.textContent=diverState.complete?"02":"01";
+}
+function progressDiver(){
+ const n=diverState.complete?4:diverState.stage;
+ $("#diver-progress-text").textContent=n+" / 4";
+ $("#diver-progress-fill").style.width=(n/4*100)+"%";
+}
+function renderTask(){
+ updateRank();progressDiver();
+ const title=$("#puzzle-title"),copy=$("#puzzle-copy"),hint=$("#puzzle-hint"),controls=$("#puzzle-controls"),feedback=$("#puzzle-feedback");
+ if(diverState.complete){
+  title.textContent="FIRMWARE UPGRADE COMPLETE";
+  copy.textContent="The Data Diver has been upgraded successfully. Your personnel record has been updated.";
+  hint.textContent="NEW ACCESS RANK: JUNIOR TECHNICIAN";
+  controls.innerHTML='<button class="terminal-button" id="open-promotion-log">VIEW NEW PERSONNEL LOG</button>';
+  $("#open-promotion-log").addEventListener("click",()=>{openPage("logs");showPromotionLog();});
+  feedback.textContent="DEVICE STATUS: OPTIMAL // ARCHIVE ACCESS EXPANDED";
+  $("#diver-clock").textContent="UPGRADE INSTALLED";
+  return;
+ }
+ if(!diverState.started){
+  title.textContent="INITIALISE DEVICE";
+  copy.textContent="A portable data recovery unit has been left connected to this terminal. Complete four diagnostic tasks and four short data extraction cycles to install its first firmware upgrade.";
+  hint.textContent="FOUR RECOVERY TASKS // APPROX. 2 MINUTES";
+  controls.innerHTML='<button class="terminal-button" id="puzzle-start">BEGIN DIAGNOSTICS</button>';
+  $("#puzzle-start").addEventListener("click",()=>{diverState.started=true;saveDiver();renderTask();clickSfx();});
+  feedback.textContent="AWAITING OPERATOR INPUT";
+  $("#diver-clock").textContent="CALIBRATION NOT STARTED";
+  return;
+ }
+ if(diverState.extractUntil>Date.now()){
+  title.textContent="DATA EXTRACTION IN PROGRESS";
+  copy.textContent="Correct response accepted. The Data Diver is recovering a firmware block. Keep the device connected until extraction is complete.";
+  hint.textContent="PLEASE WAIT FOR THE TRANSFER TO FINISH";
+  controls.innerHTML='<div class="extract-progress"><i id="extract-fill"></i></div><div id="extract-countdown" class="puzzle-feedback"></div>';
+  feedback.textContent="TRANSFER ACTIVE // DO NOT DISCONNECT";
+  runExtractionTimer();return;
+ }
+ const task=tasks[diverState.stage];
+ title.textContent=task.title;copy.textContent=task.copy;hint.textContent=task.hint;
+ feedback.textContent="TASK "+(diverState.stage+1)+" OF 4 // AWAITING RESPONSE";
+ if(task.type==="choices"){
+  controls.innerHTML='<div class="puzzle-controls">'+task.choices.map(v=>'<button class="puzzle-choice" data-answer="'+v+'">'+v+'</button>').join("")+'</div>';
+  controls.querySelectorAll("[data-answer]").forEach(btn=>btn.addEventListener("click",()=>checkAnswer(btn.dataset.answer)));
+ }else{
+  controls.innerHTML='<div class="puzzle-controls"><input class="puzzle-input" id="puzzle-answer" autocomplete="off" spellcheck="false" placeholder="'+task.placeholder+'"><button class="terminal-button" id="puzzle-submit">SUBMIT</button></div>';
+  $("#puzzle-submit").addEventListener("click",()=>checkAnswer($("#puzzle-answer").value));
+  $("#puzzle-answer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer(e.currentTarget.value);});
+ }
+ $("#diver-clock").textContent="TASK "+(diverState.stage+1)+" / 4";
+}
+let extractionInterval=null;
+function runExtractionTimer(){
+ if(extractionInterval)clearInterval(extractionInterval);
+ const end=diverState.extractUntil;
+ const tick=()=>{
+  const left=Math.max(0,end-Date.now());
+  const elapsed=30000-left;
+  const fill=$("#extract-fill"),count=$("#extract-countdown");
+  if(fill)fill.style.width=(elapsed/30000*100)+"%";
+  if(count)count.textContent="TRANSFER "+Math.ceil(left/1000)+" SECONDS";
+  $("#diver-clock").textContent="EXTRACTING // "+Math.ceil(left/1000)+"S";
+  if(left<=0){
+   clearInterval(extractionInterval);extractionInterval=null;
+   diverState.stage++;diverState.extractUntil=0;
+   if(diverState.stage>=4){diverState.complete=true;$("#speech").textContent="CONGRATULATIONS. YOUR ACCESS LEVEL HAS BEEN UPDATED.".toUpperCase();speak("Congratulations. Your access level has been updated. You are now a junior technician.");}
+   saveDiver();renderTask();pageSfx();
+  }
+ };
+ tick();extractionInterval=setInterval(tick,250);
+}
+function checkAnswer(value){
+ const task=tasks[diverState.stage];if(!task)return;
+ const answer=String(value).trim().toUpperCase().replace(/\s+/g," ");
+ if(answer!==task.answer){
+  $("#puzzle-feedback").textContent="INCORRECT RESPONSE. CHECK THE DIAGNOSTIC AND TRY AGAIN.";
+  if(soundEnabled)tone(130,.16,.025,"sawtooth");
+  return;
+ }
+ diverState.extractUntil=Date.now()+30000;saveDiver();
+ $("#puzzle-feedback").textContent="CORRECT. STARTING 30 SECOND DATA EXTRACTION.";
+ clickSfx();renderTask();
+}
+function showPromotionLog(){
+ const first=$$(".log-paper")[0],second=$("#promotion-paper");
+ if(first)first.hidden=true;if(second)second.hidden=false;
+ $$(".log-entry").forEach(e=>e.classList.remove("active"));
+ $("#promotion-log")?.classList.add("active");
+}
+$("#promotion-log")?.addEventListener("click",showPromotionLog);
+$$(".log-entry").forEach(entry=>{if(entry.id!=="promotion-log")entry.addEventListener("click",()=>{
+ const first=$$(".log-paper")[0],second=$("#promotion-paper");
+ if(first)first.hidden=false;if(second)second.hidden=true;
+ $$(".log-entry").forEach(e=>e.classList.remove("active"));entry.classList.add("active");
+});});
+const originalOpenPage=openPage;
+openPage=function(id){
+ originalOpenPage(id);
+ if(id==="diver")renderTask();
+ if(id==="logs"&&!diverState.complete){const first=$$(".log-paper")[0];if(first)first.hidden=false;}
+};
+updateRank();progressDiver();
+if(diverState.started&&!diverState.complete&&diverState.extractUntil>Date.now())runExtractionTimer();
