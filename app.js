@@ -63,4 +63,4 @@ $("#sound-toggle").addEventListener("click",()=>{
  else{clickSfx();speak("Audio assistance is now active.");}
 });
 $("#repeat-voice").addEventListener("click",()=>{clickSfx();speak(messages[$(".view.active")?.id||"home"]);});
-$$("button").forEach(b=>{if(!["sound-toggle","repeat-voice","moon-start"].includes(b.id))b.addEventListener("click",()=>{if(soundEnabled)clickSfx();});});
+$$("button").forEach(b=>{if(!["sound-toggle","repeat-voice","moon-start"].includes(b.id)&&!b.hasAttribute("data-page"))b.addEventListener("click",()=>{if(soundEnabled)clickSfx();});});
