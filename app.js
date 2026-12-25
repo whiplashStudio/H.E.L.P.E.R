@@ -29,14 +29,16 @@ function speak(text){
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(text);
  const voices=window.speechSynthesis.getVoices();
- const preferred=voices.find(v=>/^en-US/i.test(v.lang)&&/male|david|mark|guy|christopher|aaron/i.test(v.name))
-  ||voices.find(v=>/^en-US/i.test(v.lang))
+ const preferred=voices.find(v=>/^en-GB/i.test(v.lang)&&/male|daniel|oliver|george|ryan|arthur/i.test(v.name))
+  ||voices.find(v=>/^en-GB/i.test(v.lang))
   ||voices.find(v=>/^en/i.test(v.lang));
  if(preferred)utterance.voice=preferred;
- utterance.lang=preferred?.lang||"en-US";
- utterance.rate=.94;
- utterance.pitch=1.12;
- utterance.volume=.92;
+ utterance.lang=preferred?.lang||"en-GB";
+ utterance.rate=.88;
+ utterance.pitch=.88;
+ utterance.volume=.9;
+ utterance.onstart=()=>document.body.classList.add("assistant-speaking");
+ utterance.onend=()=>document.body.classList.remove("assistant-speaking");
  window.speechSynthesis.speak(utterance);
 }
 function openPage(id){
