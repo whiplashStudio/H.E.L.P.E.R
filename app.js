@@ -31,11 +31,12 @@ function speak(text){
  const utterance=new SpeechSynthesisUtterance(text);
  const voices=synth.getVoices();
  const british=voices.filter(v=>/^en-GB/i.test(v.lang));
- // Prefer Microsoft's/other browser-provided natural or neural voices when available.
- const preferred=british.find(v=>/natural|neural|online/i.test(v.name))
+ const preferred=british.find(v=>/microsoft.*ryan.*natural/i.test(v.name))
+  ||british.find(v=>/microsoft.*(natural|online)/i.test(v.name)&&/male|ryan|daniel/i.test(v.name))
+  ||british.find(v=>/natural|neural|online/i.test(v.name))
   ||british.find(v=>/ryan|daniel|george|arthur|oliver/i.test(v.name))
   ||british[0]
-  ||voices.find(v=>/^en-US/i.test(v.lang)&&/natural|neural|online/i.test(v.name))
+  ||voices.find(v=>/^en/i.test(v.lang)&&/natural|neural|online/i.test(v.name))
   ||voices.find(v=>/^en/i.test(v.lang));
  if(preferred)utterance.voice=preferred;
  utterance.lang=preferred?.lang||"en-GB";
