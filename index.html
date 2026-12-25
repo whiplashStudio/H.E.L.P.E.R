@@ -88,13 +88,7 @@
        <h2>MOON.EXE</h2><p class="view-intro">AUXILIARY PROGRAM // EXECUTABLE INTERFACE</p>
        <div class="moon-panel"><div class="moon-title">MOON.EXE <span>VERSION 0.0.1</span></div><div class="moon-output" id="moon-output">PROGRAM NOT YET INITIALISED<br><br>THIS ARCHIVE INTERFACE IS UNDER DEVELOPMENT.<br>NO PROGRAM DATA IS CURRENTLY AVAILABLE.</div><button id="moon-start" class="terminal-button">INITIALISE PROGRAM</button></div>
       </section>
-      <section class="view" id="diver">
-       <div class="view-heading"><span>04 // AUXILIARY EQUIPMENT</span><button class="back" data-page="home">[ RETURN TO MAIN MENU ]</button></div>
-       <h2>DATA DIVER</h2><p class="view-intro">PORTABLE DATA RECOVERY UNIT // HARDWARE UPGRADE TERMINAL</p>
-       <div class="diver-status"><span>DEVICE: DD-01</span><span id="diver-rank">CURRENT RANK: VISITOR</span><span id="diver-clock">CALIBRATION NOT STARTED</span></div>
-       <div class="diver-device"><div class="diver-device-top"><span>DATA DIVER // DIAGNOSTIC MODE</span><span class="device-led"></span></div><div class="diver-device-body"><div class="diver-device-icon"><div class="diver-ring"><span>DD</span></div><small>RECOVERY UNIT</small></div><div class="diver-device-info"><strong id="puzzle-title">INITIALISE DEVICE</strong><p id="puzzle-copy">A portable data recovery unit has been left connected to this terminal. Complete its diagnostic sequence to install the first firmware upgrade.</p><div class="puzzle-hint" id="puzzle-hint">FOUR RECOVERY TASKS // APPROX. 2 MINUTES</div><div id="puzzle-controls"><button class="terminal-button" id="puzzle-start">BEGIN DIAGNOSTICS</button></div><div class="puzzle-feedback" id="puzzle-feedback" aria-live="polite">AWAITING OPERATOR INPUT</div></div></div><div class="diver-progress"><div class="diver-progress-label"><span>FIRMWARE RECOVERY</span><span id="diver-progress-text">0 / 4</span></div><div class="diver-progress-track"><i id="diver-progress-fill"></i></div></div></div>
-       <p class="diver-note">NOTICE: DO NOT DISCONNECT THE DEVICE DURING DATA EXTRACTION.</p>
-      </section>
+
      </main>
     </div>
     <footer class="screen-footer"><span>© MCM SYSTEMS // INTERNAL USE</span><span>PUBLISHED BY MURRAY &nbsp; // &nbsp; H.E.L.P.E.R. TERMINAL SOFTWARE <b>V.1.0</b></span></footer>
@@ -107,5 +101,54 @@
  </div>
  <div class="facility-bottom"><span>PROPERTY OF FAZBEAR ENTERTAINMENT</span><span>UNAUTHORISED ACCESS IS PROHIBITED</span></div>
 </div>
+<section class="diver-scene" id="diver-scene" hidden aria-label="First person Data Diver upgrade scene">
+ <div class="scene-topline"><span>MCM FACILITY // EQUIPMENT BAY 04</span><span>PORTABLE RECOVERY UNIT // DD-01</span></div>
+ <button class="scene-return" id="return-terminal" type="button">← RETURN TO TERMINAL</button>
+ <div class="scene-world"><div class="scene-wall"><span>AUTHORIZED PERSONNEL ONLY</span><i></i><i></i><i></i></div>
+  <div class="held-device-wrap">
+   <div class="device-caption">MCM DATA DIVER // HANDHELD RECOVERY TOOL</div>
+   <svg class="held-diver" viewBox="0 0 460 520" role="img" aria-label="A physical industrial handheld Data Diver device held in two gloved hands">
+    <defs>
+     <linearGradient id="diverCase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#77796d"/><stop offset=".25" stop-color="#343a34"/><stop offset=".72" stop-color="#1b211d"/><stop offset="1" stop-color="#090e0b"/></linearGradient>
+     <linearGradient id="diverScreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#25372a"/><stop offset="1" stop-color="#0b130d"/></linearGradient>
+     <linearGradient id="glove" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c0b69a"/><stop offset=".45" stop-color="#777c6d"/><stop offset="1" stop-color="#343d35"/></linearGradient>
+     <filter id="deviceShadow"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="230" cy="450" rx="190" ry="30" fill="#000" opacity=".6" filter="url(#deviceShadow)"/>
+    <!-- device body -->
+    <path d="M111 75 Q115 53 140 49 L320 49 Q345 53 349 78 L367 365 Q369 390 345 402 L115 402 Q91 390 93 365Z" fill="url(#diverCase)" stroke="#969887" stroke-width="5"/>
+    <path d="M126 67 L334 67 L350 365 L110 365Z" fill="#202820" stroke="#596354" stroke-width="3"/>
+    <path d="M145 86 L315 86 L329 257 L131 257Z" fill="#090f0b" stroke="#8b947e" stroke-width="4"/>
+    <rect x="145" y="101" width="170" height="140" rx="3" fill="url(#diverScreen)" stroke="#344b38" stroke-width="2"/>
+    <text x="230" y="126" text-anchor="middle" fill="#b9c9aa" font-size="14" font-family="monospace">DATA DIVER</text>
+    <path d="M165 143 H295 M165 153 H270 M165 163 H286" stroke="#8da083" stroke-width="3" opacity=".7"/>
+    <rect x="166" y="179" width="128" height="42" fill="#0b120d" stroke="#53674f"/>
+    <path d="M177 205 L190 194 L203 202 L216 185 L229 200 L242 191 L255 205 L269 188 L283 198" fill="none" stroke="#b3c79e" stroke-width="2"/>
+    <text x="230" y="237" text-anchor="middle" fill="#82947d" font-size="8" font-family="monospace">SIGNAL: WAITING</text>
+    <circle cx="151" cy="284" r="7" fill="#9b9c7e" stroke="#c5c5a4" stroke-width="2"/><circle cx="181" cy="284" r="7" fill="#9b9c7e" stroke="#c5c5a4" stroke-width="2"/>
+    <rect x="211" y="270" width="86" height="28" rx="4" fill="#111812" stroke="#65715d" stroke-width="2"/>
+    <text x="254" y="288" text-anchor="middle" fill="#a5b59a" font-size="9" font-family="monospace">RECOVER</text>
+    <path d="M145 316 H315 M145 327 H315" stroke="#596354" stroke-width="2"/>
+    <path d="M128 345 L332 345 L326 372 L134 372Z" fill="#111712" stroke="#4d5849" stroke-width="2"/>
+    <text x="230" y="363" text-anchor="middle" fill="#8c987e" font-size="9" font-family="monospace">MCM / DD-01</text>
+    <path d="M104 98 L83 111 L91 343 L112 352 M356 98 L377 111 L369 343 L348 352" fill="none" stroke="#a2a18c" stroke-width="8"/>
+    <circle cx="119" cy="78" r="5" fill="#c4c3a8"/><circle cx="341" cy="78" r="5" fill="#c4c3a8"/><circle cx="116" cy="378" r="5" fill="#c4c3a8"/><circle cx="344" cy="378" r="5" fill="#c4c3a8"/>
+    <!-- hands and sleeves holding the tool -->
+    <path d="M0 450 Q20 405 80 383 Q105 372 132 394 L157 420 Q167 439 145 456 L98 500 H0Z" fill="url(#glove)" stroke="#303b31" stroke-width="4"/>
+    <path d="M460 450 Q440 405 380 383 Q355 372 328 394 L303 420 Q293 439 315 456 L362 500 H460Z" fill="url(#glove)" stroke="#303b31" stroke-width="4"/>
+    <path d="M78 395 Q111 373 137 401 L160 430 Q169 447 151 458 Q135 468 122 450 L94 426" fill="none" stroke="#c7bea1" stroke-width="15" stroke-linecap="round"/>
+    <path d="M382 395 Q349 373 323 401 L300 430 Q291 447 309 458 Q325 468 338 450 L366 426" fill="none" stroke="#c7bea1" stroke-width="15" stroke-linecap="round"/>
+    <path d="M0 464 L80 426 M460 464 L380 426" stroke="#1b241d" stroke-width="8"/>
+   </svg>
+   <div class="device-caption lower">HOLDING UNIT DD-01 // FIRST-PERSON VIEW</div>
+  </div>
+  <div class="scene-workbench"><div class="scene-workbench-head"><span>DEVICE DIAGNOSTICS</span><span class="device-led"></span></div>
+   <div class="diver-status"><span>DEVICE: DD-01</span><span id="diver-rank">CURRENT RANK: VISITOR</span><span id="diver-clock">CALIBRATION NOT STARTED</span></div>
+   <div class="device-task"><strong id="puzzle-title">INITIALISE DEVICE</strong><p id="puzzle-copy">Complete the Data Diver's diagnostic sequence to install its first firmware upgrade.</p><div class="puzzle-hint" id="puzzle-hint">FOUR RECOVERY TASKS // APPROX. 2 MINUTES</div><div id="puzzle-controls"><button class="terminal-button" id="puzzle-start">BEGIN DIAGNOSTICS</button></div><div class="puzzle-feedback" id="puzzle-feedback" aria-live="polite">AWAITING OPERATOR INPUT</div></div>
+   <div class="diver-progress"><div class="diver-progress-label"><span>FIRMWARE RECOVERY</span><span id="diver-progress-text">0 / 4</span></div><div class="diver-progress-track"><i id="diver-progress-fill"></i></div></div>
+  </div>
+ </div>
+ <div class="scene-footnote">MCM EQUIPMENT // HANDLE WITH CARE</div>
+</section>
 <script src="app.js"></script>
 </body></html>
