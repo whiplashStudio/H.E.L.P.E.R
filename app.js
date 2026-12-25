@@ -210,10 +210,25 @@ $$(".log-entry").forEach(entry=>{if(entry.id!=="promotion-log")entry.addEventLis
  $$(".log-entry").forEach(e=>e.classList.remove("active"));entry.classList.add("active");
 });});
 const originalOpenPage=openPage;
+function showDataDiver(){
+ document.body.classList.add("in-diver-scene");
+ $("#diver-scene").hidden=false;
+ setLook(false);
+ renderTask();
+ pageSfx();
+}
+function returnToTerminal(){
+ $("#diver-scene").hidden=true;
+ document.body.classList.remove("in-diver-scene");
+ originalOpenPage("home");
+}
 openPage=function(id){
+ if(id==="diver"){showDataDiver();return;}
+ $("#diver-scene").hidden=true;
+ document.body.classList.remove("in-diver-scene");
  originalOpenPage(id);
- if(id==="diver")renderTask();
- if(id==="logs"&&!diverState.complete){const first=$$(".log-paper")[0];if(first)first.hidden=false;}
+ if(id==="logs"&&!diverState.complete){const first=$(".log-paper")[0];if(first)first.hidden=false;}
 };
+$("#return-terminal")?.addEventListener("click",returnToTerminal);
 updateRank();progressDiver();
 if(diverState.started&&!diverState.complete&&diverState.extractUntil>Date.now())runExtractionTimer();
