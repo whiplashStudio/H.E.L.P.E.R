@@ -1,0 +1,1 @@
+const {contextBridge}=require("electron");contextBridge.exposeInMainWorld("helperApp",{platform:process.platform,version:"1.0.0"});
