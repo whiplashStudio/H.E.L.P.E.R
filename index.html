@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171914">
+<meta name="description" content="An unofficial fan-made H.E.L.P.E.R. archive exploring the lore of Five Nights at Freddy's: Secret of the Mimic.">
+<title>H.E.L.P.E.R. — MCM Archive Terminal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">H</div><div><strong>H.E.L.P.E.R.</strong><small>HUMAN EDUCATION & LANGUAGE PROTOCOL ELEMENT ROUTER</small></div></div>
+  <div class="top-status"><span class="lamp"></span> MCM INTRANET <span class="sep">/</span> ARCHIVE TERMINAL <span class="sep">/</span> <span id="clock">00:00:00</span></div>
+</header>
+<div class="workspace">
+<aside class="sidebar">
+  <div class="terminal-label">TERMINAL 01 <span>ONLINE</span></div>
+  <div class="assistant-card">
+    <div class="portrait"><div class="head"><i></i><i></i><b></b></div><div class="collar"></div></div>
+    <div class="assistant-name">MR. HELPFUL</div><div class="assistant-role">YOUR MCM ASSISTANT</div>
+    <div class="speech" id="speech">Welcome. How may I help you today?</div>
+  </div>
+  <div class="side-heading">DIRECTORIES</div>
+  <nav>
+    <button class="nav active" data-page="home"><span>01</span> TERMINAL HOME</button>
+    <button class="nav" data-page="archive"><span>02</span> ARCHIVE LOGS</button>
+    <button class="nav" data-page="index"><span>03</span> LORE INDEX</button>
+    <button class="nav" data-page="about"><span>04</span> ABOUT THIS PROJECT</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="tiny-line"></div><small>CONNECTION STATUS</small><strong><i class="lamp"></i> SECURE LOCAL SESSION</strong><small class="version">MCM SYSTEMS · FAN ARCHIVE</small></div>
+</aside>
+<main>
+  <div class="breadcrumb">MURRAY'S COSTUME MANOR <span>/</span> <b id="crumb">TERMINAL HOME</b><span class="crumb-right">ACCESS: PUBLIC</span></div>
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="lamp"></span> ARCHIVE SYSTEM READY</div><h1>Good day,<br><em>curious visitor.</em></h1><p>Welcome to the H.E.L.P.E.R. archive terminal. A fan-made place to explore the story, mysteries and established lore of <i>Five Nights at Freddy's: Secret of the Mimic.</i></p><button class="primary" data-page="archive">OPEN ARCHIVE <b>↗</b></button></div>
+      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="monogram">H<span>.</span></div><div class="art-caption">MCM / ARCHIVE DIVISION<br>RECORDS & RESEARCH</div></div>
+    </div>
+    <div class="section-heading"><span>TERMINAL DIRECTORY</span><small>SELECT A DESTINATION</small></div>
+    <div class="directory">
+      <button class="directory-card" data-page="archive"><span class="card-no">DIRECTORY 01</span><b class="card-icon">▤</b><strong>Archive Logs</strong><p>Explore lore entries and records as they are added to the archive.</p><span class="card-action">ACCESS DIRECTORY ↗</span></button>
+      <button class="directory-card" data-page="index"><span class="card-no">DIRECTORY 02</span><b class="card-icon">⌕</b><strong>Lore Index</strong><p>A place for characters, locations, events and connected story details.</p><span class="card-action">VIEW INDEX ↗</span></button>
+      <button class="directory-card" data-page="about"><span class="card-no">DIRECTORY 03</span><b class="card-icon">ⓘ</b><strong>Project Information</strong><p>What this archive is, how entries are presented and what counts as canon.</p><span class="card-action">READ DETAILS ↗</span></button>
+    </div>
+    <div class="notice"><div class="notice-mark">i</div><div><strong>ARCHIVE NOTICE</strong><p>This archive is being prepared. No lore files have been published yet. The only current record is the welcome notice in Archive Logs.</p></div><span class="notice-tag">INITIALISING</span></div>
+  </section>
+  <section id="archive" class="page">
+    <div class="page-kicker">DIRECTORY 01 / RECORD STORAGE</div><h1>Archive <em>Logs</em></h1><p class="page-intro">A growing collection of lore records, presented through the H.E.L.P.E.R. terminal interface.</p>
+    <div class="archive-layout"><div class="file-list"><div class="file-list-head">AVAILABLE RECORDS <span>01 FILE</span></div><button class="file active" id="welcome-file"><span class="file-type">NOTICE</span><strong>Welcome to the Archive</strong><small>H.E.L.P.E.R. · SYSTEM MESSAGE</small></button><div class="file-empty">NO OTHER RECORDS FOUND</div></div>
+      <article class="record"><div class="record-top"><span> MCM ARCHIVE SYSTEM</span><span>RECORD 0001</span></div><div class="record-stamp">WELCOME NOTICE</div><h2>Welcome to the Archive</h2><div class="record-meta">FILE TYPE: SYSTEM MESSAGE <span>STATUS: ACTIVE</span></div><div class="record-rule"></div><p>Good day, visitor.</p><p>Welcome to the H.E.L.P.E.R. archive, an unofficial fan-made project dedicated to exploring the lore of <i>Five Nights at Freddy's: Secret of the Mimic.</i></p><p>This terminal will present existing story information in an engaging way, bringing together characters, locations, events and clues so the wider story is easier to explore.</p><p>No lore records have been added yet. This welcome notice is currently the only file in the archive. Check back as the collection develops.</p><div class="record-signoff">END OF MESSAGE <span>H.E.L.P.E.R.</span></div></article>
+    </div>
+  </section>
+  <section id="index" class="page"><div class="page-kicker">DIRECTORY 02 / SUBJECT CATALOGUE</div><h1>Lore <em>Index</em></h1><p class="page-intro">A structured index for the people, places and events connected to Secret of the Mimic.</p><div class="empty-state"><div class="empty-symbol">⌕</div><strong>INDEX NOT POPULATED</strong><p>No subjects have been catalogued yet. Entries will appear here as the archive is researched and written.</p><span>0 SUBJECTS REGISTERED</span></div></section>
+  <section id="about" class="page"><div class="page-kicker">SYSTEM / PROJECT INFORMATION</div><h1>About <em>H.E.L.P.E.R.</em></h1><p class="page-intro">An unofficial archive terminal for fans who want to explore the story.</p><article class="about-panel"><div class="about-label">PROJECT PURPOSE</div><h2>A different way to explore the lore.</h2><p>H.E.L.P.E.R. is a fan-made lore archive themed around the terminal interface from <i>Five Nights at Freddy's: Secret of the Mimic.</i> The goal is to explain established lore in an interesting, organised and easy-to-follow way.</p><p>Future entries may cover characters, locations, story events, mysteries and connections. Canon information, interpretation and unresolved theories should be clearly distinguished so readers can tell what is confirmed and what is speculation.</p><div class="about-label">IMPORTANT INFORMATION</div><p>This is an unofficial fan project. It is not affiliated with or endorsed by Scott Cawthon, Steel Wool Studios or the owners of Five Nights at Freddy's. All related names and trademarks belong to their respective owners.</p><p class="disclaimer">The archive is currently in its initial setup stage. No additional lore entries are published yet.</p></article></section>
+  <footer class="footer">H.E.L.P.E.R. ARCHIVE TERMINAL <span>UNOFFICIAL FAN PROJECT <b>●</b></span></footer>
+</main>
+</div>
+<div class="scanlines"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
